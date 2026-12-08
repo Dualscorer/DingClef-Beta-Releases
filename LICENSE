@@ -1,0 +1,23 @@
+Copyright (c) 2026 DingClef / Dualscorer. All Rights Reserved.
+
+PROPRIETARY PUBLIC BETA LICENSE
+
+This software ("DingClef Beta"), including its source code, compiled binaries,
+encrypted neural model containers (.dsomr), and documentation, is proprietary
+and confidential.
+
+1. Evaluation License: Authorized public beta testers who download official
+   compiled releases from the official DingClef Beta Releases repository are
+   granted a limited, non-exclusive, non-transferable, revocable license to
+   run the compiled binary solely for personal evaluation through
+   2027-03-31 23:59:59 (UTC+8).
+
+2. Restrictions: You may not copy, modify, redistribute, sublicense, sell,
+   reverse engineer, decompile, disassemble, extract model weights, bypass
+   the beta expiration time check, or derive source code from this software.
+
+3. No Warranty: This public beta software is provided "AS IS", without warranty
+   of any kind, express or implied.
+
+4. Termination: The public beta evaluation license automatically terminates on
+   2027-03-31 23:59:59 (UTC+8) or upon violation of any term above.
