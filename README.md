@@ -14,6 +14,8 @@
 
 <p>
   <a href="#-下载与快速安装macos"><strong>⬇️ 下载最新版 v0.9.3-beta</strong></a> ·
+  <a href="#-v093-beta-钢琴大谱表专项升级亮点"><strong>🎹 v0.9.3 钢琴升级</strong></a> ·
+  <a href="#-历史版本更新记录changelog"><strong>📜 历史版本更新</strong></a> ·
   <a href="#-实机界面与打谱软件导入实测"><strong>🎼 实机导入效果</strong></a> ·
   <a href="#-基于-mac-原生架构apple-silicon深度调试与开发"><strong>🍎 Mac 原生架构</strong></a> ·
   <a href="#-与开源-omr-模型及其他-omr-产品的评测对比"><strong>⚖️ 大样本评测对比</strong></a> ·
@@ -32,6 +34,17 @@
 传统五线谱 OCR / OMR 工具在导入 **Dorico、Sibelius、MuseScore** 时，常常把十六分音符拆成零散的单个符尾、遇到休止符或切分就断梁、丢失强弱力度与渐强渐弱记号、把 `8va` 八度记号误认成谱上怪异高音，甚至把老版 PDF 乐谱字体的编码残片变成 `‰ Œ Ó`、`œœœ` 一类的乱码标记，人工修谱往往比重新打谱还要费时。
 
 **DingClef Beta** 围绕**「直接进专业打谱软件少修谱」**而设计：全本地 Neural OMR 识别、制谱级拍组连梁算法、MusicXML 字形与字符编码清洗、以及原生 SwiftUI macOS 体验——**您的任何乐谱 PDF 与图片永不离开本机**。
+
+---
+
+### 🎹 v0.9.3-beta 钢琴大谱表专项升级亮点
+
+针对十级钢琴考级谱及复杂双行大谱表排版的专项升级现已随 **`v0.9.3-beta`** 正式发布：通过 **宽间距大谱表配对（16sp）**、**行首幽灵窄小节自动剔除**、**单手休止 `<backup>` 补全与 `<staves>2</staves>` 跨小节继承**、**调号联合投票防跳变**、**全量每音原图坐标 `<!-- imgpos: x, y -->`**，配合全新微调的 `rhythm_v3c` 与 `stem_voice_v2` 模型，在 36 份钢琴综合基准与 93 项零回归门禁中实现全面跃升：
+
+<p align="center">
+  <img src="assets/v093_piano_upgrade_card.png" width="880" alt="DingClef Beta v0.9.3-beta 钢琴大谱表专项升级实测" /><br/>
+  <sub><strong>DingClef Beta v0.9.3-beta（R32 钢琴专项）实测对照</strong> · 完整迭代详情请参阅 <a href="CHANGELOG.md">CHANGELOG.md</a></sub>
+</p>
 
 ---
 
@@ -183,6 +196,18 @@
 
 ---
 
+### 📜 历史版本更新记录（Changelog）
+
+如需追溯历次公测版本的详细改进、模型迭代与实测指标，请查阅完整更新日志：**[查看完整 CHANGELOG.md](CHANGELOG.md)**。
+
+| 版本 | 发布日期 | 核心更新摘要 | 下载与 SHA-256 校验 |
+| :--- | :---: | :--- | :--- |
+| **`v0.9.3-beta`** *(Latest)* | `2026-12-09` | **钢琴大谱表专项升级（R32）**：宽间距配对 100%、缺手率 `44.95%→0.06%`、行首幽灵小节 `71.26%→7.21%`、调号跳变 `-91.4%`、每音 `imgpos` 坐标、`rhythm_v3c` + `stem_voice_v2` | [下载 v0.9.3-beta](https://github.com/Dualscorer/DingClef-Beta-Releases/releases/tag/v0.9.3-beta) (`04ee429b...`) |
+| **`v0.9.2-beta`** | `2026-12-09` | **零弹窗公测体验**：彻底移除 Keychain 授权弹窗、DMG 内置 `Applications` 快捷安装、Sibelius & Dorico 6 实机导入验证、93 份 PDF + 392 行 CC0 大样本基准发布 | [下载 v0.9.2-beta](https://github.com/Dualscorer/DingClef-Beta-Releases/releases/tag/v0.9.2-beta) (`1ff22a3d...`) |
+| **`v0.9.0 / v0.9.1-beta`** | `2026-12-08` | **独立公测版上线**：Apple Silicon 原生架构、11 种导出格式、制谱级 `<beam>` 连梁与防乱码引擎 | 参见 [CHANGELOG.md](CHANGELOG.md) |
+
+---
+
 ### ⬇️ 下载与快速安装（macOS）
 
 #### 系统要求
@@ -256,4 +281,4 @@ MusicXML 文件本身已严格输出了 `2+2+2` 的二级细分 `<beam>` 标签�
 
 **DingClef Beta** is an offline, privacy-first Sheet Music OMR & notation export tool engineered natively for **Apple Silicon macOS (14.0+)** — built with **Swift 5 / SwiftUI / AppKit / PDFKit** and trained/calibrated natively on Apple Silicon Unified Memory & Metal (MPS) for fast ONNX `arm64` inference (zero Electron, zero JVM). It converts PDF/image scores into ready-to-edit projects for **Dorico, Sibelius, MuseScore 4, Finale, Guitar Pro, DAWs (SMF Type 1 MIDI), LilyPond, ABC, and MEI** completely on-device.
 
-In controlled Apple Silicon benchmarks against representative open-source neural OMR (`homr 0.7.0`) across **93 unseen PDFs (170 pages · 29,443 ground-truth events)** plus **392 CC0 lines (8,090 notes)**, **DingClef** outperforms `homr 0.7.0` by **+14.05 pp** in joint pitch+duration F1 on 18 unseen string quartets (**88.84% vs. 74.79%**, with **18/18 vs. 14/18** exact 4-part recovery), **+2.89 pp** overall across all 57 GT PDFs (**86.98% vs. 84.09%**, **92.44% vs. 87.17%** pitch F1, **100% vs. 94.30%** clef accuracy), **+3.11 pp** on the 8,090-note CC0 benchmark (**96.55% vs. 93.44%**, **32.5% fewer pitch edit errors**), and **0/16 vs. 7/16** false imports on non-score documents — while emitting **37,270** engraving `<beam>` tags (**vs. 0**), **368** dynamics (**vs. 0**), **34** wedges (**vs. 0**), **47** rehearsals (**vs. 0**), **692** words (**vs. 0**), and **3.1×** multirests (`v0.9.2-beta` public beta valid until `2027-03-31`).
+In controlled Apple Silicon benchmarks against representative open-source neural OMR (`homr 0.7.0`) across **93 unseen PDFs (170 pages · 29,443 ground-truth events)** plus **392 CC0 lines (8,090 notes)**, **DingClef** outperforms `homr 0.7.0` by **+14.05 pp** in joint pitch+duration F1 on 18 unseen string quartets (**88.84% vs. 74.79%**, with **18/18 vs. 14/18** exact 4-part recovery), **+2.89 pp** overall across all 57 GT PDFs (**86.98% vs. 84.09%**, **92.44% vs. 87.17%** pitch F1, **100% vs. 94.30%** clef accuracy), **+3.11 pp** on the 8,090-note CC0 benchmark (**96.55% vs. 93.44%**, **32.5% fewer pitch edit errors**), and **0/16 vs. 7/16** false imports on non-score documents — while emitting **37,270** engraving `<beam>` tags (**vs. 0**), **368** dynamics (**vs. 0**), **34** wedges (**vs. 0**), **47** rehearsals (**vs. 0**), **692** words (**vs. 0**), and **3.1×** multirests. Starting in **`v0.9.3-beta`** (`2026-12-09`, see [CHANGELOG.md](CHANGELOG.md)), a dedicated **Piano Grand Staff upgrade** boosts solo 2-staff pairing to **100.00%**, cuts missing-hand rate from **44.95% to 0.06%**, slashes ghost empty measures from **71.26% to 7.21%**, adds per-note `<!-- imgpos: x, y -->` coordinates (**28,545** notes), and ships newly fine-tuned `rhythm_v3c` & `stem_voice_v2` models (public beta valid until `2027-03-31`).
