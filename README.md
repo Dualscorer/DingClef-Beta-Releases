@@ -200,7 +200,7 @@
    ```
    `v0.9.2-beta` 预期校验码：
    ```text
-   dd7e49e9bfd1e77f0492e4fd9bb68d3887174157a87e5342fe77570c89ddaa5f  DingClef-Beta-0.9.2-macos-arm64.dmg
+   1ff22a3de8e9c823ec1b48fd575495491cfbf3cedccd7cc1f3f4007c2ae8d55b  DingClef-Beta-0.9.2-macos-arm64.dmg
    ```
 3. 双击 `.dmg` 镜像，将 **`DingClef Beta.app`** 拖入 `应用程序（Applications）` 文件夹。
 4. **公测阶段首次打开指引**：  
