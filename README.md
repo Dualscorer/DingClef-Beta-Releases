@@ -6,14 +6,14 @@
 <em>Offline Staff-Score OMR &amp; Engraving-Grade Direct Export for Dorico, Sibelius, MuseScore 4, Finale &amp; DAWs</em></p>
 
 <p>
-  <img src="https://img.shields.io/badge/Version-v0.9.2--beta-d9a441?style=for-the-badge" alt="Version v0.9.2-beta" />
+  <img src="https://img.shields.io/badge/Version-v0.9.3--beta-d9a441?style=for-the-badge" alt="Version v0.9.3-beta" />
   <img src="https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-181e1a?style=for-the-badge&logo=apple&logoColor=white" alt="macOS Apple Silicon" />
   <img src="https://img.shields.io/badge/OMR-100%25%20Local%20Offline-2ea44f?style=for-the-badge" alt="100% Local Offline" />
   <img src="https://img.shields.io/badge/Public%20Beta-Until%202027--03--31-0969da?style=for-the-badge" alt="Public Beta Until 2027-03-31" />
 </p>
 
 <p>
-  <a href="#-下载与快速安装macos"><strong>⬇️ 下载最新版 v0.9.2-beta</strong></a> ·
+  <a href="#-下载与快速安装macos"><strong>⬇️ 下载最新版 v0.9.3-beta</strong></a> ·
   <a href="#-实机界面与打谱软件导入实测"><strong>🎼 实机导入效果</strong></a> ·
   <a href="#-基于-mac-原生架构apple-silicon深度调试与开发"><strong>🍎 Mac 原生架构</strong></a> ·
   <a href="#-与开源-omr-模型及其他-omr-产品的评测对比"><strong>⚖️ 大样本评测对比</strong></a> ·
@@ -191,17 +191,18 @@
 - **网络说明**：仅启动与开始识谱时需联网核对公测截止期（纯轻量 `HEAD` 请求，不传输任何文件）
 
 #### 安装步骤
-1. 前往本仓库右侧 **[Releases](https://github.com/Dualscorer/DingClef-Beta-Releases/releases)** 页面下载最新安装包：
-   - **当前公测版**：`v0.9.2-beta`
-   - **安装包**：`DingClef-Beta-0.9.2-macos-arm64.dmg`（约 `578 MB`）
+1. 前往本仓库右侧 **[Releases](https://github.com/Dualscorer/DingClef-Beta-Releases/releases)** 页面下载最新安装包（`v0.9.2-beta` 历史公测版本继续完整保留）：
+   - **当前公测版**：`v0.9.3-beta`（内置 **R32 钢琴大谱表专项引擎**：宽间距大谱表配对、行首幽灵空小节消除、单手休止 `<backup>`+`<rest measure="yes"/>` 补全、调号联合投票防跳变、每音 `<!-- imgpos: x, y -->` 原图坐标，以及全新微调的 `rhythm_v3c` 与 `stem_voice_v2` 模型）
+   - **安装包**：`DingClef-Beta-0.9.3-macos-arm64.dmg`（约 `576 MB`）
 2. *（可选）校验安装包 SHA-256 完整性*：
    ```bash
-   shasum -a 256 -c DingClef-Beta-0.9.2-macos-arm64.dmg.sha256
+   shasum -a 256 -c DingClef-Beta-0.9.3-macos-arm64.dmg.sha256
    ```
-   `v0.9.2-beta` 预期校验码：
+   `v0.9.3-beta` 预期校验码：
    ```text
-   1ff22a3de8e9c823ec1b48fd575495491cfbf3cedccd7cc1f3f4007c2ae8d55b  DingClef-Beta-0.9.2-macos-arm64.dmg
+   04ee429b0be812d3c5a034f3a8d89b18495830b101d48adf86409e74ed2416d1  DingClef-Beta-0.9.3-macos-arm64.dmg
    ```
+   *(保留历史版本 `v0.9.2-beta`：`1ff22a3de8e9c823ec1b48fd575495491cfbf3cedccd7cc1f3f4007c2ae8d55b  DingClef-Beta-0.9.2-macos-arm64.dmg`)*
 3. 双击 `.dmg` 镜像，将 **`DingClef Beta.app`** 拖入 `应用程序（Applications）` 文件夹。
 4. **公测阶段首次打开指引**：  
    由于当前为免费公测期、尚未上架 Mac App Store（待公测稳定后将接入官方 Apple Developer ID 公证与正式分发），若 macOS 首次双击提示“无法验证开发者”或“无法打开”，只需在终端执行一次移除隔离属性命令：
