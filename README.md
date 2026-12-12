@@ -229,12 +229,9 @@
    ```
    *(保留历史版本 `v0.9.2-beta`：`1ff22a3de8e9c823ec1b48fd575495491cfbf3cedccd7cc1f3f4007c2ae8d55b  DingClef-Beta-0.9.2-macos-arm64.dmg`)*
 3. 双击 `.dmg` 镜像，将 **`DingClef Beta.app`** 拖入 `应用程序（Applications）` 文件夹。
-4. **公测阶段首次打开指引**：  
-   由于当前为免费公测期、尚未上架 Mac App Store（待公测稳定后将接入官方 Apple Developer ID 公证与正式分发），若 macOS 首次双击提示“无法验证开发者”或“无法打开”，只需在终端执行一次移除隔离属性命令：
-   ```bash
-   xattr -cr "/Applications/DingClef Beta.app"
-   ```
-   或前往「**系统设置 → 隐私与安全性**」页面底部点击「**仍要打开**」，之后即可直接双击正常使用。
+4. **公测阶段首次打开指引**
+
+   如果首次打开收到「无法验证开发者」或「Apple 无法检查此 App 是否包含恶意软件」的提示，请先确认安装包来自本仓库的 Releases，且 SHA-256 校验通过。在尝试打开 App 后，前往「系统设置 → 隐私与安全性」的「安全性」区域，点击「仍要打开」，然后在确认提示中选择「打开」。如果提示 App 已损坏或会损害电脑，请停止安装。[Apple 支持：在 Mac 上安全地打开 App](https://support.apple.com/zh-cn/102445)
 
 ---
 
