@@ -4,6 +4,22 @@
 
 ---
 
+## [v0.9.5-beta] - 2026-12-26（PDF 文字层与字体清洗升级、扫描占位词清理）
+
+> **发布页与下载**：[GitHub Release v0.9.5-beta](https://github.com/Dualscorer/DingClef-Beta-Releases/releases/tag/v0.9.5-beta)  
+> **安装包**：`DingClef-Beta-0.9.5-macos-arm64.dmg`（`350 MiB` · `367,053,880 bytes`）  
+> **SHA-256**：`2649aa71216b2ed233c782a0cabb9ac66036519f64ac028cce64f7d6a8a57bcf`  
+> **公测有效期**：**`2027-09-30 23:59:59 (UTC+8)`**
+
+### 核心更新与问题修复
+- **PDF 文字层字符序列重构与防叠字清洗**：改由 PDFium 原始字符序列构建文本块并剔除真实重叠损坏文本，解决老版打谱软件导出的重叠文本框造成的叠字标题与混合速度乱码词（如 `Moderato (q =72)poco rit.Atempo`、`poco rall. Poco meno mrmr...`）。
+- **中文/多语种伪粗体叠印标题与拉丁连字恢复**：智能合并小偏移同字叠印与单词内 `fi`/`fl`/`ff`/`ffi`/`ffl` 连字，恢复伪粗体排版中的真实中文乐谱标题（不再误丢《抒情變奏曲》等曲名），同时继续拦截孤立重叠音符字体残片。
+- **损坏 CMap 非字符与音符字体符号深度过滤**：无条件过滤 `U+FFFE`/`U+FFFF`/`U+FDD0..U+FDEF` 等 Unicode 非字符与替换符，进一步拦截 `?## .`、`?# .`、`& b`、`n 4`、`4 j`、`Ï`、`<b>`、孤立 `冖` 及纯符号字符串泄漏进入 MusicXML `<words>`。
+- **纯扫描 / 无文字层 PDF 空白占位词清理**：当扫描件未能识别到有效标题或速度/表情文本时直接跳过输出，彻底消除 `"tempo"`、`"expression"` 等默认占位词误写入 `<words>` 的现象。
+- **零 PyTorch 运行时持续优化**：保持 `350 MiB`（`367,053,880 bytes`）轻量安装包、App `452 MB` 磁盘占用、引擎冷启动中位耗时 **`359.8 ms`**，并完整支持 11 种导出目标与 7 大主流格式。
+
+---
+
 ## [v0.9.4-beta] - 2026-12-15（零 PyTorch 瘦身架构、多声部合唱/谱号升级与 11 项防逆向加固）
 
 > **发布页与下载**：[GitHub Release v0.9.4-beta](https://github.com/Dualscorer/DingClef-Beta-Releases/releases/tag/v0.9.4-beta)  

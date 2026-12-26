@@ -6,15 +6,15 @@
 <em>Offline Staff-Score OMR &amp; Engraving-Grade Direct Export for Dorico, Sibelius, MuseScore 4, Finale &amp; DAWs</em></p>
 
 <p>
-  <img src="https://img.shields.io/badge/Version-v0.9.4--beta-d9a441?style=for-the-badge" alt="Version v0.9.4-beta" />
+  <img src="https://img.shields.io/badge/Version-v0.9.5--beta-d9a441?style=for-the-badge" alt="Version v0.9.5-beta" />
   <img src="https://img.shields.io/badge/macOS-14.0%2B%20Apple%20Silicon-181e1a?style=for-the-badge&logo=apple&logoColor=white" alt="macOS Apple Silicon" />
   <img src="https://img.shields.io/badge/OMR-100%25%20Local%20Offline-2ea44f?style=for-the-badge" alt="100% Local Offline" />
   <img src="https://img.shields.io/badge/Public%20Beta-Until%202027--09--30-0969da?style=for-the-badge" alt="Public Beta Until 2027-09-30" />
 </p>
 
 <p>
-  <a href="#-下载与快速安装macos"><strong>⬇️ 下载最新版 v0.9.4-beta</strong></a> ·
-  <a href="#-v094-beta-瘦身架构与多声部安全升级亮点"><strong>🚀 v0.9.4 升级亮点</strong></a> ·
+  <a href="#-下载与快速安装macos"><strong>⬇️ 下载最新版 v0.9.5-beta</strong></a> ·
+  <a href="#-v095-beta-pdf-文字层与字体清洗升级亮点"><strong>🚀 v0.9.5 升级亮点</strong></a> ·
   <a href="#-历史版本更新记录changelog"><strong>📜 历史版本更新</strong></a> ·
   <a href="#-实机界面与打谱软件导入实测"><strong>🎼 实机导入效果</strong></a> ·
   <a href="#-基于-mac-原生架构apple-silicon深度调试与开发"><strong>🍎 Mac 原生架构</strong></a> ·
@@ -37,11 +37,11 @@
 
 ---
 
-### 🚀 v0.9.4-beta 瘦身架构与多声部/安全升级亮点
+### 🚀 v0.9.5-beta PDF 文字层与字体清洗升级亮点
 
-- **零 PyTorch 纯 ONNX + NumPy 运行时**：DMG 由 `576 MiB` 瘦身至 **`351 MiB`（-39.1%）**，App 占用由 `1.0 GB` 降至 **`452 MB`（-55%）**，冷启动自检由 `1,604.9 ms` 提速至 **`396.8 ms`（4.04×）**，2 页 CC0 钢琴谱总耗时 `-18.9%`。
-- **多声部三谱号、合唱歌词与抗干扰升级**：贝多芬《大赋格》p7–10 恢复完整 **4 声部 / 400 小节**，新增男高音下方小 8 谱号（`<clef-octave-change>-1</clef-octave-change>`）与 SATB 合唱歌词对齐、纯数字简谱 `0/15` 误导入拦截，以及扫描书脊装订边/曲谱/连休毛刺防护。
-- **11 项防逆向纵深加固 & 公测延期至 `2027-09-30`**：内联 Cython 私有密钥表（消除独立 `_keymat` 模块）、每版随机 256-bit HMAC 宿主握手 + 父进程校验、全量 `strip -x`、`148/148` Mach-O Hardened Runtime 与 **`11/11 ALL_OK`** 自动化渗透审计；新增自愿本机「一键反馈此页」单页 ZIP 导出。[查看完整对比数据与迭代详情](CHANGELOG.md)
+- **PDF 字符序列重构与伪粗体标题保留**：按 PDFium 原始字符序列重建文本块并消除叠字串行，同时智能识别中文/西文伪粗体小偏移叠印与单词内拉丁连字，准确恢复真实曲名而不误删。
+- **音符字体残片与损坏 CMap 深度清洗**：过滤 `U+FFFE`/`U+FFFF` 等 Unicode 非字符，彻底拦截 `?## .`、`?# .`、`& b`、`n 4`、`Ï`、`<b>` 等老版音乐字体符号残片及孤立符号串渗入导出谱面。
+- **纯扫描件空白占位词清理**：未识别到有效速度/表情文本时不再输出 `"tempo"`、`"expression"` 等默认占位词；延续 `350 MiB` 轻量安装包与 **`359.8 ms`** 零 PyTorch 冷启速度（公测延至 `2027-09-30`）。[查看完整对比数据与迭代详情](CHANGELOG.md)
 
 ---
 
@@ -182,7 +182,7 @@
 
 #### 4. 主流 OMR 开源方案与商业产品形态对比
 
-| 对比维度 | **DingClef Beta (`v0.9.4`)** | **Audiveris（开源 JVM）** | **oemer / homr（开源 CLI）** | **传统商业桌面 / 云端 OMR** |
+| 对比维度 | **DingClef Beta (`v0.9.5`)** | **Audiveris（开源 JVM）** | **oemer / homr（开源 CLI）** | **传统商业桌面 / 云端 OMR** |
 | :--- | :--- | :--- | :--- | :--- |
 | **软件形态与上手门槛** | **Apple Silicon 原生 `.dmg` 应用**（SwiftUI 图形界面，拖入即用） | Java 桌面应用（依赖 JVM 与系统环境配置，参数较繁复） | Python 命令行工具（需配置 Conda / Python / ONNX / TensorFlow 环境） | 桌面安装版或网页/App 端（部分老牌 macOS 产品跨平台界面较陈旧） |
 | **隐私与完全离线处理** | **100% 本机离线识别**（乐谱永不离开您的 Mac） | 本地运行 | 本地运行 | 云端方案需上传 PDF/图片至远端服务器；本地商业版授权较重 |
@@ -199,7 +199,8 @@
 
 | 版本 | 发布日期 | 核心更新摘要 | 下载与 SHA-256 校验 |
 | :--- | :---: | :--- | :--- |
-| **`v0.9.4-beta`** *(Latest)* | `2026-12-15` | **零 PyTorch 瘦身架构 + 多声部合唱/三谱号 + 11 项防逆向加固**：DMG `576→351 MiB (-39.1%)`、App `1.0G→452M (-55%)`、冷启动 `4.04×`、三谱号四重奏恢复 4 声部、SATB 合唱与男高音 8vb、纯简谱 `0/15` 误导入、`11/11` 渗透审计通过、公测延至 `2027-09-30` | [下载 v0.9.4-beta](https://github.com/Dualscorer/DingClef-Beta-Releases/releases/tag/v0.9.4-beta) (`0280fcf4...`) |
+| **`v0.9.5-beta`** *(Latest)* | `2026-12-26` | **PDF 文字层与字体清洗专项升级**：字符序列重构防叠字、保留伪粗体叠印与词内连字、过滤 `U+FFFE`/CMap 非字符与 `?## .`/`& b`/`Ï`/`<b>` 等音乐字体漏词、清理纯扫描件 `"tempo"`/`"expression"` 占位词；DMG `350 MiB`，冷启动 `359.8 ms` | [下载 v0.9.5-beta](https://github.com/Dualscorer/DingClef-Beta-Releases/releases/tag/v0.9.5-beta) (`2649aa71...`) |
+| **`v0.9.4-beta`** | `2026-12-15` | **零 PyTorch 瘦身架构 + 多声部合唱/三谱号**：DMG `576→351 MiB (-39.1%)`、App `1.0G→452M (-55%)`、冷启动 `4.04×`、三谱号四重奏恢复 4 声部、SATB 合唱与男高音 8vb、纯简谱 `0/15` 误导入、公测延至 `2027-09-30` | [下载 v0.9.4-beta](https://github.com/Dualscorer/DingClef-Beta-Releases/releases/tag/v0.9.4-beta) (`0280fcf4...`) |
 | **`v0.9.3-beta`** | `2026-12-09` | **钢琴大谱表专项升级（R32）**：宽间距配对 100%、缺手率 `44.95%→0.06%`、行首幽灵小节 `71.26%→7.21%`、调号跳变 `-91.4%`、音符 `imgpos` 坐标、`rhythm_v3c` + `stem_voice_v2` | [下载 v0.9.3-beta](https://github.com/Dualscorer/DingClef-Beta-Releases/releases/tag/v0.9.3-beta) (`04ee429b...`) |
 | **`v0.9.2-beta`** | `2026-12-09` | **零弹窗公测体验**：彻底移除 Keychain 授权弹窗、DMG 内置 `Applications` 快捷安装、Sibelius & Dorico 6 实机导入验证、93 份 PDF + 392 行 CC0 大样本基准发布 | [下载 v0.9.2-beta](https://github.com/Dualscorer/DingClef-Beta-Releases/releases/tag/v0.9.2-beta) (`1ff22a3d...`) |
 | **`v0.9.0 / v0.9.1-beta`** | `2026-12-08` | **独立公测版上线**：Apple Silicon 原生架构、11 种导出格式、制谱级 `<beam>` 连梁与防乱码引擎 | 参见 [CHANGELOG.md](CHANGELOG.md) |
@@ -214,18 +215,18 @@
 - **网络说明**：仅启动与开始识谱时需联网核对公测截止期（纯轻量 `HEAD` 请求，不传输任何文件）
 
 #### 安装步骤
-1. 前往本仓库右侧 **[Releases](https://github.com/Dualscorer/DingClef-Beta-Releases/releases)** 页面下载最新安装包（`v0.9.3-beta` / `v0.9.2-beta` 历史公测版本继续完整保留）：
-   - **当前公测版**：`v0.9.4-beta`（零 PyTorch 纯 ONNX + NumPy 瘦身架构、三谱号家族与合唱歌词升级、纯简谱自动拦截、扫描鲁棒性增强、11 项防逆向纵深加固，公测期延至 `2027-09-30`）
-   - **安装包**：`DingClef-Beta-0.9.4-macos-arm64.dmg`（约 `351 MiB` · `368,092,104 bytes`）
+1. 前往本仓库右侧 **[Releases](https://github.com/Dualscorer/DingClef-Beta-Releases/releases)** 页面下载最新安装包（`v0.9.4-beta` / `v0.9.3-beta` / `v0.9.2-beta` 历史公测版本继续完整保留）：
+   - **当前公测版**：`v0.9.5-beta`（PDF 字符序列清洗与伪粗体/CMap/音符字体乱码修复、零 PyTorch 纯 ONNX + NumPy 运行时、公测期至 `2027-09-30`）
+   - **安装包**：`DingClef-Beta-0.9.5-macos-arm64.dmg`（约 `350 MiB` · `367,053,880 bytes`）
 2. *（可选）校验安装包 SHA-256 完整性*：
    ```bash
-   shasum -a 256 -c DingClef-Beta-0.9.4-macos-arm64.dmg.sha256
+   shasum -a 256 -c DingClef-Beta-0.9.5-macos-arm64.dmg.sha256
    ```
-   `v0.9.4-beta` 预期校验码：
+   `v0.9.5-beta` 预期校验码：
    ```text
-   0280fcf42732f1acb31acb071eaf1ec56434e6910e07a7f65962435cd5128e0c  DingClef-Beta-0.9.4-macos-arm64.dmg
+   2649aa71216b2ed233c782a0cabb9ac66036519f64ac028cce64f7d6a8a57bcf  DingClef-Beta-0.9.5-macos-arm64.dmg
    ```
-   *(保留历史版本：`v0.9.3-beta` `04ee429b0be812d3c5a034f3a8d89b18495830b101d48adf86409e74ed2416d1`；`v0.9.2-beta` `1ff22a3de8e9c823ec1b48fd575495491cfbf3cedccd7cc1f3f4007c2ae8d55b`)*
+   *(保留历史版本：`v0.9.4-beta` `0280fcf42732f1acb31acb071eaf1ec56434e6910e07a7f65962435cd5128e0c`；`v0.9.3-beta` `04ee429b0be812d3c5a034f3a8d89b18495830b101d48adf86409e74ed2416d1`；`v0.9.2-beta` `1ff22a3de8e9c823ec1b48fd575495491cfbf3cedccd7cc1f3f4007c2ae8d55b`)*
 3. 双击 `.dmg` 镜像，将 **`DingClef Beta.app`** 拖入 `应用程序（Applications）` 文件夹。
 4. **公测阶段首次打开指引**
 
@@ -276,4 +277,4 @@ MusicXML 文件本身已严格输出了 `2+2+2` 的二级细分 `<beam>` 标签�
 
 **DingClef Beta** is an offline, privacy-first Sheet Music OMR & notation export tool engineered natively for **Apple Silicon macOS (14.0+)** — built with **Swift 5 / SwiftUI / AppKit / PDFKit** and trained/calibrated natively on Apple Silicon Unified Memory & Metal (MPS) for fast ONNX `arm64` inference (zero Electron, zero JVM). It converts PDF/image scores into ready-to-edit projects for **Dorico, Sibelius, MuseScore 4, Finale, Guitar Pro, DAWs (SMF Type 1 MIDI), LilyPond, ABC, and MEI** completely on-device.
 
-In controlled Apple Silicon benchmarks against representative open-source neural OMR (`homr 0.7.0`) across **93 unseen PDFs (170 pages · 29,443 ground-truth events)** plus **392 CC0 lines (8,090 notes)**, **DingClef** outperforms `homr 0.7.0` by **+14.05 pp** in joint pitch+duration F1 on 18 unseen string quartets (**88.84% vs. 74.79%**, with **18/18 vs. 14/18** exact 4-part recovery), **+2.89 pp** overall across all 57 GT PDFs (**86.98% vs. 84.09%**, **92.44% vs. 87.17%** pitch F1, **100% vs. 94.30%** clef accuracy), **+3.11 pp** on the 8,090-note CC0 benchmark (**96.55% vs. 93.44%**, **32.5% fewer pitch edit errors**), and **0/16 vs. 7/16** false imports on non-score documents — while emitting **37,270** engraving `<beam>` tags (**vs. 0**), **368** dynamics (**vs. 0**), **34** wedges (**vs. 0**), **47** rehearsals (**vs. 0**), **692** words (**vs. 0**), and **3.1×** multirests. Starting in **`v0.9.3-beta`** (`2026-12-09`), a dedicated **Piano Grand Staff upgrade** boosts solo 2-staff pairing to **100.00%**, cuts missing-hand rate from **44.95% to 0.06%**, slashes ghost empty measures from **71.26% to 7.21%**, adds `<!-- imgpos: x, y -->` coordinates for **26,754 of 26,861** exported pitched notes (**99.60%**), and ships newly fine-tuned `rhythm_v3c` & `stem_voice_v2` models. Now in **`v0.9.4-beta`** (`2026-12-15`, see [CHANGELOG.md](CHANGELOG.md)), a **zero-PyTorch pure ONNX + NumPy runtime** trims the DMG from **576 MiB to 351 MiB (-39.1%)**, cuts app footprint from **1.0 GB to 452 MB (-55%)**, and accelerates cold startup **4.04×** (`1,604.9 ms → 396.8 ms`) while adding 3-clef-family string quartet recovery (**4 parts / 400 measures** on Beethoven *Große Fuge* p7–10), SATB choral lyrics & tenor `8vb` (`<clef-octave-change>-1</clef-octave-change>`), pure numbered-notation rejection (**0/15** false imports), scan-border/curved-staff guards, and an **11/11** automated anti-RE hardening audit (inline Cython vault keymat, per-build 256-bit HMAC host handshake, parent-process check, and stripped symbols; public beta extended until `2027-09-30`).
+In controlled Apple Silicon benchmarks against representative open-source neural OMR (`homr 0.7.0`) across **93 unseen PDFs (170 pages · 29,443 ground-truth events)** plus **392 CC0 lines (8,090 notes)**, **DingClef** outperforms `homr 0.7.0` by **+14.05 pp** in joint pitch+duration F1 on 18 unseen string quartets (**88.84% vs. 74.79%**, with **18/18 vs. 14/18** exact 4-part recovery), **+2.89 pp** overall across all 57 GT PDFs (**86.98% vs. 84.09%**, **92.44% vs. 87.17%** pitch F1, **100% vs. 94.30%** clef accuracy), **+3.11 pp** on the 8,090-note CC0 benchmark (**96.55% vs. 93.44%**, **32.5% fewer pitch edit errors**), and **0/16 vs. 7/16** false imports on non-score documents — while emitting **37,270** engraving `<beam>` tags (**vs. 0**), **368** dynamics (**vs. 0**), **34** wedges (**vs. 0**), **47** rehearsals (**vs. 0**), **692** words (**vs. 0**), and **3.1×** multirests. Starting in **`v0.9.3-beta`** (`2026-12-09`), a dedicated **Piano Grand Staff upgrade** boosts solo 2-staff pairing to **100.00%**, cuts missing-hand rate from **44.95% to 0.06%**, slashes ghost empty measures from **71.26% to 7.21%**, adds `<!-- imgpos: x, y -->` coordinates for **26,754 of 26,861** exported pitched notes (**99.60%**), and ships newly fine-tuned `rhythm_v3c` & `stem_voice_v2` models. Now in **`v0.9.5-beta`** (`2026-12-26`, see [CHANGELOG.md](CHANGELOG.md)), built on the **350 MiB** zero-PyTorch ONNX + NumPy runtime (`359.8 ms` cold start), DingClef Beta delivers a major **PDF text-layer & font hygiene upgrade**: reconstructing blocks from PDFium's character sequence to eliminate overlaid-text garbling, preserving CJK/Latin faux-bold titles and within-word ligatures while rejecting isolated symbol-font leaks (`?## .`, `& b`, `Ï`, `<b>`, `U+FFFE` noncharacters), and suppressing empty `"tempo"`/`"expression"` placeholders on scanned PDFs (public beta valid until `2027-09-30`). Previously in **`v0.9.4-beta`** (`2026-12-15`), the zero-PyTorch runtime cut DMG size by `-39.1%` and added 3-clef-family quartet recovery, SATB choral lyrics, and pure numbered-notation rejection (`0/15`).
