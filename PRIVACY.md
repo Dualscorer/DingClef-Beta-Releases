@@ -1,5 +1,37 @@
-# Privacy Notice — DingClef Beta
+# DingClef Beta 隐私说明 / Privacy Notice
 
-1. **100% Local Score Processing**: Every PDF or image score you open is rasterized, recognized, and exported strictly on your local Mac. Temporary page snapshots created during a job are stored in an isolated local temp folder and removed when the job finishes or is cancelled. No sheet music images, PDFs, notes, or filenames are ever transmitted over the network or used for automatic training.
-2. **Optional Local Single-Page Feedback**: When you explicitly choose to export a single-page feedback package, DingClef Beta previews the rendered page image (`page.png`) and writes a local ZIP (`page.png`, filtered single-page `recognition.json`, and minimal `diagnostics.log` with no file paths or full PDF) only after you pick a destination folder. Nothing is ever uploaded automatically; you decide whether and where to share it. Please do not attach copyrighted scores or personal information to public GitHub Issues.
-3. **Public Beta Expiry Time Check**: On startup and before starting a recognition job, DingClef Beta sends lightweight HTTPS `HEAD` requests to public HTTPS endpoints solely to read the standard HTTP `Date` response header and verify the public-beta period (currently ending `2027-09-30 23:59:59 UTC+8`). No personal data, score data, or analytics telemetry is included in these requests. Hardware-bound HMAC timestamp records are stored locally under `~/Library/Application Support` and `~/Library/Caches` (zero macOS Keychain prompts).
+## 识谱和导出
+
+DingClef 在 Mac 上处理 PDF、图片和乐谱。识别期间会在本机临时目录保存输入快照或所选页，正常结束或在应用内取消任务后清理。识别结果由你选择保存到哪里。应用不会上传文件名、乐谱或识别结果，也不会自动把它们用于训练。
+
+导出的 MusicXML 和压缩 MusicXML（MXL）可以包含曲名、已有的词曲署名、版权说明和歌词。原稿有定位信息时，音符或休止符的注释还可能包含取整后的图像坐标。这些坐标不包含原图。交给其他应用或分享文件前，请检查需要保留的内容。
+
+## 本机设置和最近使用
+
+“打开方式”根据本机应用的文件类型和导出格式提供建议。选择应用后，macOS 只将指定的导出文件交给该应用，保留原有的默认打开方式。第三方应用如何保存或同步文件取决于该应用及其设置。
+
+系统的“打开最近使用”菜单会记录已打开的原稿。你可以在该菜单中清除记录。开启“记住格式、压缩设置和导出文件夹”后，应用会在本机保存这些偏好。你可以在设置中关闭。
+
+## 手动存储进度
+
+使用“文件 › 存储本机进度”或在退出时确认存储后，应用会在当前用户的 Application Support 目录中更新一份进度。它包含文件路径、原稿和识别结果的摘要值、文件大小和修改时间等版本信息、所选页码和当前页、导出设置、统计信息、声部名称、小节索引、原稿位置、复核原因及勾选状态。进度不包含原稿图像、音符事件或反馈包。逐字对照用的歌词、字框和五线谱复核用的音名、符头与休止符位置不会写入进度，定位保留到小节。下次存储会替换这份记录。
+
+若在复核时存储，会一并记录当前小节、问题类型、页码和分谱筛选。带逐字或记号提示的小节还会保存与原稿关联的细节摘要值，供再次识别时核对该小节能否沿用勾选状态。搜索词、放大的单字或单音位置不会写入进度。识别中选择停止并存储时，应用会等当前任务停止后再存储。
+
+上次识别失败时，进度会记录失败原稿的文件版本，便于恢复后筛选重试。原始报错不会写入进度。原稿版本变化后，旧的失败标记会失效。
+
+从“文件 › 继续上次工作”核对并恢复，或选“清除存储的进度”。清除进度不会删除原稿、导出工程、当前队列、最近使用或偏好设置。恢复时会在本机核对原稿摘要。原稿变化后需要重新识别。恢复的队列没有音符事件，若要在单页反馈中附上识别结果，请先重新识别。
+
+## 自愿反馈单页
+
+应用在本地队列中暂存按页筛选的识别数据，并用原稿摘要检查版本是否一致。移除项目后，撤销记录可能暂时保留这些数据，新一批识别开始或退出应用时会清除队列操作的撤销记录。选择“保存此页反馈”可预览要保存的图片。确认位置后，应用才会在本地生成 ZIP。取消保存不会创建反馈包。
+
+- `page.png` 是当前原稿页的渲染图片。姓名、批注、水印、歌词等可见内容仍会出现在图片中。
+- `recognition.json` 仅含本页可用的声部序号、小节号、复核标记、音符及节奏数据。没有可用结果时小节列表为空。
+- `diagnostics.log` 记录原稿页码、结果状态、声部小节数、待复核数量和事件数。包内不附原始日志、原稿摘要、路径、整份 PDF 或完整导出工程。
+
+应用不会自动发送反馈包。请检查文件并确认有权分享，按需自行选择接收方和私密渠道。请勿将乐谱、反馈包或个人信息附在公开 GitHub Issue 中。选用云同步文件夹时，相应服务可能会同步你保存的文件。你可以随时删除本机反馈包。
+
+## 公测时间校验
+
+应用启动和识别前会通过轻量 HTTPS `HEAD` 请求读取公共网络服务的时间响应头，以校验公测期限（当前为 `2027-09-30 23:59:59 UTC+8`）。校时不附带任何乐谱、文件名、笔记或统计数据，相关防篡改时间记录仅保存在当前用户资源库的 `Application Support` 与 `Caches` 目录中（零系统钥匙串弹窗）。
