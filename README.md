@@ -2,8 +2,8 @@
 
 <h1>DingClef Beta</h1>
 
-<p><strong>面向 Apple Silicon macOS 的专业级离线五线谱光学识别（OMR）与主流打谱软件直出工具</strong><br/>
-<em>Offline Staff-Score OMR &amp; Engraving-Grade Direct Export for Dorico, Sibelius, MuseScore 4, Finale &amp; DAWs</em></p>
+<p><strong>面向 Apple Silicon macOS 的专业级离线双谱种识谱（五线谱 + 印刷数字简谱）与主流打谱软件直出工具</strong><br/>
+<em>Offline Staff &amp; Numbered-Notation (Jianpu) OMR · Engraving-Grade Direct Export for Dorico, Sibelius, MuseScore 4, Finale &amp; DAWs</em></p>
 
 <p>
   <img src="https://img.shields.io/badge/Version-v0.10.0--beta-d9a441?style=for-the-badge" alt="Version v0.10.0-beta" />
@@ -25,7 +25,7 @@
 
 </div>
 
-![DingClef Beta v0.9.2 · Apple Silicon 原生离线五线谱识别，直出 Dorico 与 Sibelius](assets/social_banner_16x9.png)
+![DingClef Beta v0.10.0-beta · Apple Silicon 原生双谱种离线识别，直出 Dorico、Sibelius 与演奏版多轨 MIDI](assets/social_banner_16x9.png)
 
 ---
 
@@ -39,6 +39,11 @@
 
 ### 🚀 v0.10.0-beta 双谱种识谱与专业工作台升级亮点
 
+<p align="center">
+  <img src="assets/v0100_upgrade_card.png" width="880" alt="DingClef Beta v0.10.0-beta 核心迭代总览（对比 v0.9.5-beta 六大升级）" /><br/>
+  <sub><strong>v0.10.0-beta 六大核心升级对比</strong>（基于 Apple Silicon 同机实测：双谱种支持、12 格式演奏版 MIDI、Sibelius/Dorico 预设净化与原稿精准复核）</sub>
+</p>
+
 - **新增印刷数字简谱识谱与自动判别**：支持五线谱与印刷数字简谱混合批处理（自动抽查页面判别、支持手动覆盖），完整转换简谱调拍、散板、高低音点、减时线、连音数字、颤音线、力度楔形与本机歌词核对。
 - **新增第 12 种导出目标（演奏版多轨 MIDI）与和弦指法图**：`midi_performance` 导出真实演奏速度变化、震音/颤音/波音/回音/倚音与多分支反复房子；全格式支持吉他和弦名、六弦指法图与局部 Capo。
 - **Sibelius / Dorico 预设净化与 W3C MusicXML 4.0 合规**：移除 Sibelius/Finale 强制断行与内部标签干扰、消除 Dorico 重复标题，扩充 19 类中西乐器名称与 GM 音色映射。
@@ -49,8 +54,13 @@
 ### 📸 实机界面与打谱软件导入实测
 
 <p align="center">
-  <img src="assets/app_main_v092.png" width="880" alt="DingClef Beta v0.9.2 主界面" /><br/>
-  <sub><strong>DingClef Beta v0.9.2 主界面</strong>（纯本地离线识谱 · 一键直出 Dorico / Sibelius / MuseScore / 多轨 MIDI）</sub>
+  <img src="assets/app_main_v0100.png" width="880" alt="DingClef Beta v0.10.0-beta 五线谱总谱原稿定位复核界面" /><br/>
+  <sub><strong>DingClef Beta v0.10.0-beta 主界面（五线谱复核视图）</strong>：左侧混合队列筛选、中间原稿高倍定位高亮圈选（<code>⌘J</code> / <code>⌘G</code>）、右侧体检报告与快捷导出</sub>
+</p>
+
+<p align="center">
+  <img src="assets/app_jianpu_export_v0100.png" width="880" alt="DingClef Beta v0.10.0-beta 印刷数字简谱自动判别与 12 格式导出设置" /><br/>
+  <sub><strong>DingClef Beta v0.10.0-beta 简谱自动判别与 12 目标导出配置</strong>：自动判别印刷数字简谱、一键勾选 Dorico / Sibelius / MuseScore / 演奏版多轨 MIDI（<code>midi_performance</code>）与直接「打开方式」</sub>
 </p>
 
 <details open>
@@ -95,11 +105,11 @@
 4. **双声部高精度守卫，杜绝“声部碰撞与游离休止符”**
    - 采用严格对向符干与水平重叠度检验，避免单声部高低音起伏旋律被误拆为两个相互碰撞的声部；对真实多声部小节按上一声部实发总时值精确计算 `<backup>`，确保声部拍位零错位。
 
-5. **单声部分谱、钢琴大谱表 & 多声部四重奏总谱直出**
-   - 支持**单声部器乐分谱**、**双手钢琴大谱表**及**多声部室内乐/弦乐四重奏总谱**自动声部配器与小节对齐；内置低对比度淡扫增强与非乐谱页面（纯文字封面/目录页）自动拦截。
+5. **双谱种混合识别：五线谱 + 印刷数字简谱 & 多声部四重奏总谱直出**
+   - 支持**单声部中西器乐分谱**（含 19 类乐器映射）、**双手钢琴大谱表**、**多声部弦乐四重奏/室内乐总谱**以及**印刷数字简谱**（自动抽查判别并支持手动覆盖）；内置吉他和弦与六弦指法图（含局部 Capo）、低对比度淡扫增强与非乐谱封面页自动拦截。
 
-6. **识谱体检报告（Health Audit）**
-   - 每份乐谱导出后即时给出总小节数、音符数、调号/拍号变化、**拍值守恒率**以及建议人工复核的小节号清单，方便快速定位扫描瑕疵处。
+6. **原生原稿定位复核与直达工作台（`⌘K` / `⌘J` / `⌘G` / `⌘S`）**
+   - 导出后即时给出总小节数、音符数、**拍值守恒率**及待核对小节清单；支持 `⌘J`/`⌘G`/`⌥←→` 在原稿高倍视野下按恒定细框聚焦目标小节、弧线或简谱字框，支持 `⌘K` 原生命令面板（44 条命令）、`⌘S` 本机断点进度保存与「打开方式」一键交付本机打谱软件。
 
 ---
 
@@ -262,7 +272,7 @@ MusicXML 文件本身已严格输出了 `2+2+2` 的二级细分 `<beam>` 标签�
 <details>
 <summary><strong>3. 可以导出用于商业演出的大编制总谱吗？支持哪些页数范围？</strong></summary>
 
-公测版支持多页 PDF 批处理以及自定义页码范围输入，单声部器乐分谱、钢琴大谱表与弦乐四重奏总谱均已完整支持；更大规模交响总谱与更高分辨率扫描适配正在持续迭代中。
+公测版支持多页 PDF 批处理、整夹/访达替身拖入及自定义页码范围；五线谱分谱/钢琴大谱表/弦乐四重奏总谱与印刷数字简谱均已完整支持，更大规模交响总谱与更高分辨率历史扫描适配仍在持续迭代中。
 </details>
 
 ---
